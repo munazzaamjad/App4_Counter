@@ -1,0 +1,44 @@
+@page "/counter"
+@rendermode InteractiveServer
+
+@* Munazza - 247263 *@
+
+<div class="container mt-4">
+    <h3>Click Counter</h3>
+    <hr />
+
+    @* one way binding - showing count value *@
+    <h1 class="display-3 text-center">@count</h1>
+
+    <div class="d-flex gap-2 justify-content-center mt-3">
+        <button class="btn btn-danger" @onclick="increment">+ Increment</button>
+        <button class="btn btn-secondary" @onclick="decrement" disabled="@(count == 0)">- Decrement</button>
+        <button class="btn btn-outline-dark" @onclick="reset">Reset</button>
+    </div>
+
+    @* two way binding - set count manually *@
+    <div class="mt-4 mx-auto" style="max-width:300px;">
+        <label>Set count manually:</label>
+        <input type="number" class="form-control" @bind="count" @bind:event="oninput" />
+    </div>
+</div>
+
+@code {
+    int count = 0;
+
+    void increment()
+    {
+        count++;
+    }
+
+    void decrement()
+    {
+        if (count > 0)
+            count--;
+    }
+
+    void reset()
+    {
+        count = 0;
+    }
+}
